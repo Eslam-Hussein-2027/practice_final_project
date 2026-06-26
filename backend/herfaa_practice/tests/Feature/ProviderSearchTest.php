@@ -23,14 +23,14 @@ class ProviderSearchTest extends TestCase
         $this->assertCount(1, $res->json('data.items'));
     }
 
-    public function test_filter_by_category_and_city_and_min_rating(): void
+    public function test_filter_by_category_and_city(): void
     {
         $cat = Category::factory()->create();
-        ProviderProfile::factory()->approved()->create(['category_id' => $cat->id, 'city' => 'Tripoli', 'rating_avg' => 4.8]);
-        ProviderProfile::factory()->approved()->create(['city' => 'Tripoli', 'rating_avg' => 2.0]);
-        ProviderProfile::factory()->approved()->create(['city' => 'Benghazi']);
+        ProviderProfile::factory()->approved()->create(['category_id' => $cat->id, 'city' => 'Tripoli']);
+        ProviderProfile::factory()->approved()->create(['city' => 'Tripoli']);
+        ProviderProfile::factory()->approved()->create(['category_id' => $cat->id, 'city' => 'Benghazi']);
 
-        $res = $this->getJson("/api/v1/providers?category_id={$cat->id}&city=Tripoli&min_rating=4");
+        $res = $this->getJson("/api/v1/providers?category_id={$cat->id}&city=Tripoli");
 
         $res->assertOk();
         $items = $res->json('data.items');

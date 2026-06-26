@@ -14,8 +14,6 @@ export default function Search() {
     q: searchParams.get('q') || '',
     category_id: searchParams.get('category_id') || '',
     city: '',
-    min_rating: '',
-    sort: 'rating',
     page: 1,
   })
 
@@ -35,16 +33,6 @@ export default function Search() {
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </Field>
         <Field label="المدينة" value={filters.city} onChange={set('city')} />
-        <Field as="select" label="أقل تقييم" value={filters.min_rating} onChange={set('min_rating')}>
-          <option value="">أي</option>
-          <option value="3">3+</option>
-          <option value="4">4+</option>
-          <option value="4.5">4.5+</option>
-        </Field>
-        <Field as="select" label="ترتيب" value={filters.sort} onChange={set('sort')}>
-          <option value="rating">الأعلى تقييماً</option>
-          <option value="newest">الأحدث</option>
-        </Field>
       </aside>
       <section>
         {isLoading ? <Spinner /> : items.length === 0 ? (

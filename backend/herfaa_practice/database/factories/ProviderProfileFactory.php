@@ -17,8 +17,6 @@ class ProviderProfileFactory extends Factory
             'headline' => fake()->sentence(3),
             'bio' => fake()->paragraph(),
             'status' => 'pending',
-            'rating_avg' => fake()->randomFloat(2, 3, 5),
-            'rating_count' => fake()->numberBetween(1, 40),
         ];
     }
 

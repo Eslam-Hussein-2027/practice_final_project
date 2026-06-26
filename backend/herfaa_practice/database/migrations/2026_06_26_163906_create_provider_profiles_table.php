@@ -19,8 +19,6 @@ return new class extends Migration
             $table->string('headline')->nullable();
             $table->text('bio')->nullable();
             $table->string('status')->default('pending');
-            $table->decimal('rating_avg', 3, 2)->default(0);
-            $table->unsignedInteger('rating_count')->default(0);
             $table->timestamps();
         });
     }

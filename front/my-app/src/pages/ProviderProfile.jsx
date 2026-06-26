@@ -34,7 +34,6 @@ export default function ProviderProfile() {
           <div>
             <h1 className="text-2xl font-bold">{provider.name}</h1>
             <p className="text-gray-500">{provider.category?.name} · {provider.city}</p>
-            <p className="mt-1 text-gold">★ {provider.rating_avg} ({provider.rating_count})</p>
           </div>
           <FavoriteButton providerId={provider.id} />
         </div>

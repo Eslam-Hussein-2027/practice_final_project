@@ -10,11 +10,11 @@ class ProviderProfile extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'category_id', 'city', 'headline', 'bio', 'status', 'rating_avg', 'rating_count'];
+    protected $fillable = ['user_id', 'category_id', 'city', 'headline', 'bio', 'status'];
 
     protected function casts(): array
     {
-        return ['status' => ProviderStatus::class, 'rating_avg' => 'decimal:2'];
+        return ['status' => ProviderStatus::class];
     }
 
     public function user()

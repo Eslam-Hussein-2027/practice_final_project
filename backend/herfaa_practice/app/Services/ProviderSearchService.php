@@ -32,15 +32,6 @@ class ProviderSearchService
             $query->where('city', $filters['city']);
         }
 
-        if (isset($filters['min_rating'])) {
-            $query->where('rating_avg', '>=', $filters['min_rating']);
-        }
-
-        match ($filters['sort'] ?? 'rating') {
-            'newest' => $query->latest(),
-            default => $query->orderByDesc('rating_avg'),
-        };
-
-        return $query->paginate(9);
+        return $query->latest()->paginate(9);
     }
 }

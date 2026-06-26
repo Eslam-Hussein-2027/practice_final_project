@@ -15,8 +15,6 @@ class ProviderProfileResource extends JsonResource
             'headline' => $this->headline,
             'bio' => $this->bio,
             'status' => $this->status->value,
-            'rating_avg' => (float) $this->rating_avg,
-            'rating_count' => $this->rating_count,
             'category' => new CategoryResource($this->whenLoaded('category')),
         ];
     }

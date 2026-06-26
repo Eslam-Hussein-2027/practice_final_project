@@ -8,7 +8,7 @@ import Button from '../components/ui/Button'
 export default function Home() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
-  const { data } = useQuery({ queryKey: ['providers', { sort: 'rating' }], queryFn: () => providersApi.list({ sort: 'rating' }) })
+  const { data } = useQuery({ queryKey: ['providers', 'featured'], queryFn: () => providersApi.list({}) })
   const featured = (data?.items || []).slice(0, 6)
 
   return (

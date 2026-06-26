@@ -12,8 +12,7 @@ export default function ProviderCard({ provider }) {
         <FavoriteButton providerId={provider.id} />
       </div>
       <p className="mt-2 text-sm">{provider.headline}</p>
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-sm text-gold">★ {provider.rating_avg} ({provider.rating_count})</span>
+      <div className="mt-3 flex items-center justify-end">
         <Link to={`/providers/${provider.id}`} className="text-sm font-medium text-teal">عرض الملف</Link>
       </div>
     </div>
