@@ -16,12 +16,12 @@ export default function ProviderProfile() {
   const { data: provider, isLoading } = useQuery({ queryKey: ['provider', id], queryFn: () => providersApi.show(id) })
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ service_description: '', preferred_date: '' })
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState(null)
 
   const book = useMutation({
     mutationFn: () => bookingsApi.create({ provider_profile_id: Number(id), ...form }),
-    onSuccess: () => { setMsg('تم إرسال طلب الحجز بنجاح'); setOpen(false); setForm({ service_description: '', preferred_date: '' }) },
-    onError: (err) => setMsg(err.response?.data?.message || 'تعذّر إرسال الطلب'),
+    onSuccess: () => { setMsg({ type: 'success', text: 'تم إرسال طلب الحجز بنجاح' }); setOpen(false); setForm({ service_description: '', preferred_date: '' }) },
+    onError: (err) => setMsg({ type: 'error', text: err.response?.data?.message || 'تعذّر إرسال الطلب' }),
   })
 
   if (isLoading) return <Spinner />
@@ -40,7 +40,7 @@ export default function ProviderProfile() {
         </div>
         <p className="mt-4">{provider.headline}</p>
         <p className="mt-2 text-sm text-gray-600">{provider.bio}</p>
-        {msg && <div className="mt-4"><Alert type="success">{msg}</Alert></div>}
+        {msg && <div className="mt-4"><Alert type={msg.type}>{msg.text}</Alert></div>}
         {user?.role === 'customer' && (
           <Button className="mt-4" onClick={() => setOpen(true)}>احجز الآن</Button>
         )}
