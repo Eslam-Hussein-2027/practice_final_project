@@ -41,7 +41,6 @@ export default function Login() {
           <li>✓ احجز خدمتك بسهولة</li>
           <li>✓ احفظ المفضّلين لديك</li>
         </ul>
-        <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gold/20" />
       </div>
 
       {/* Form */}
