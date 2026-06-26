@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProviderController;
+use App\Http\Controllers\Api\WishlistController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,12 @@ Route::prefix('v1')->group(function () {
         Route::patch('bookings/{booking}/accept', [BookingController::class, 'accept']);
         Route::patch('bookings/{booking}/reject', [BookingController::class, 'reject']);
         Route::patch('bookings/{booking}/cancel', [BookingController::class, 'cancel']);
+    });
+
+    Route::middleware(['auth:sanctum', 'role:customer'])->group(function () {
+        Route::get('wishlist', [WishlistController::class, 'index']);
+        Route::post('wishlist', [WishlistController::class, 'store']);
+        Route::delete('wishlist/{provider}', [WishlistController::class, 'destroy']);
     });
 
     Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
