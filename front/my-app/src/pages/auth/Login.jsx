@@ -5,11 +5,6 @@ import Field from '../../components/ui/Field'
 import Button from '../../components/ui/Button'
 import Alert from '../../components/ui/Alert'
 
-const DEMO = [
-  { label: 'عميل', login: 'ali@herfaa.ly' },
-  { label: 'حِرفي', login: 'provider1@herfaa.ly' },
-]
-
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
@@ -30,8 +25,6 @@ export default function Login() {
       setBusy(false)
     }
   }
-
-  const fillDemo = (login) => () => setForm({ login, password: 'password' })
 
   return (
     <div className="mx-auto my-6 grid max-w-4xl overflow-hidden rounded-2xl bg-white shadow-lg md:grid-cols-2">
@@ -54,7 +47,7 @@ export default function Login() {
       {/* Form */}
       <div className="p-8">
         <div className="mb-6 text-center md:text-right">
-          <h1 className="text-2xl font-bold text-ink">مرحباً بعودتك 👋</h1>
+          <h1 className="text-2xl font-bold text-ink">مرحباً بعودتك </h1>
           <p className="mt-1 text-sm text-gray-500">سجّل دخولك للمتابعة</p>
         </div>
 
@@ -86,22 +79,6 @@ export default function Login() {
             أنشئ حساباً جديداً
           </Link>
         </p>
-
-        <div className="mt-6 rounded-lg bg-cream p-3 text-xs text-gray-600">
-          <p className="mb-2 font-medium">حسابات للتجربة (كلمة المرور: password):</p>
-          <div className="flex flex-wrap gap-2">
-            {DEMO.map((d) => (
-              <button
-                key={d.login}
-                type="button"
-                onClick={fillDemo(d.login)}
-                className="rounded-md border border-teal/30 px-3 py-1 text-teal transition hover:bg-teal/10"
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   )
