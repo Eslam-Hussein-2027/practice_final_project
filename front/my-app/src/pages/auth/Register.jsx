@@ -22,8 +22,8 @@ export default function Register() {
     setBusy(true)
     setErrors({})
     try {
-      const user = await register(form)
-      navigate(user.role === 'provider' ? '/provider/bookings' : '/')
+      await register(form)
+      navigate('/')
     } catch (err) {
       setErrors(err.response?.data?.errors || { _: [err.response?.data?.message || 'خطأ'] })
     } finally {

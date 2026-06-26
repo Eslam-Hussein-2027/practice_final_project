@@ -16,9 +16,9 @@ export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      { path: '/', element: <Home /> },
-      { path: '/search', element: <Search /> },
-      { path: '/providers/:id', element: <ProviderProfile /> },
+      { path: '/', element: <ProtectedRoute><Home /></ProtectedRoute> },
+      { path: '/search', element: <ProtectedRoute><Search /></ProtectedRoute> },
+      { path: '/providers/:id', element: <ProtectedRoute><ProviderProfile /></ProtectedRoute> },
       { path: '/login', element: <GuestRoute><Login /></GuestRoute> },
       { path: '/register', element: <GuestRoute><Register /></GuestRoute> },
       { path: '/bookings', element: <ProtectedRoute roles={['customer']}><MyBookings /></ProtectedRoute> },

@@ -18,7 +18,7 @@ export default function Login() {
     setError('')
     try {
       const user = await login(form)
-      navigate(user.role === 'admin' ? '/admin/providers' : user.role === 'provider' ? '/provider/bookings' : '/')
+      navigate(user.role === 'admin' ? '/admin/providers' : '/')
     } catch (err) {
       setError(err.response?.data?.message || 'تعذّر تسجيل الدخول')
     } finally {
