@@ -67,4 +67,43 @@ class AuthTest extends TestCase
             'role' => 'customer',
         ])->assertStatus(422)->assertJsonValidationErrors('email');
     }
+
+    public function test_user_can_login_with_email(): void
+    {
+        User::factory()->create(['email' => 'me@example.com']);
+
+        $this->postJson('/api/v1/login', ['login' => 'me@example.com', 'password' => 'password'])
+            ->assertOk()
+            ->assertJsonPath('data.user.email', 'me@example.com')
+            ->assertJsonStructure(['data' => ['token']]);
+    }
+
+    public function test_user_can_login_with_phone(): void
+    {
+        User::factory()->create(['phone' => '0933333333']);
+
+        $this->postJson('/api/v1/login', ['login' => '0933333333', 'password' => 'password'])
+            ->assertOk();
+    }
+
+    public function test_login_fails_with_bad_password(): void
+    {
+        User::factory()->create(['email' => 'me@example.com']);
+
+        $this->postJson('/api/v1/login', ['login' => 'me@example.com', 'password' => 'wrong'])
+            ->assertStatus(422);
+    }
+
+    public function test_suspended_user_cannot_login(): void
+    {
+        User::factory()->suspended()->create(['email' => 'banned@example.com']);
+
+        $this->postJson('/api/v1/login', ['login' => 'banned@example.com', 'password' => 'password'])
+            ->assertStatus(403);
+    }
+
+    public function test_me_requires_auth(): void
+    {
+        $this->getJson('/api/v1/me')->assertStatus(401);
+    }
 }
