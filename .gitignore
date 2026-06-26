@@ -1,0 +1,18 @@
+# Backend (Laravel)
+/backend/herfaa_practice/vendor
+/backend/herfaa_practice/node_modules
+/backend/herfaa_practice/.env
+/backend/herfaa_practice/storage/*.key
+/backend/herfaa_practice/storage/logs/*.log
+/backend/herfaa_practice/storage/framework/cache/*
+/backend/herfaa_practice/storage/framework/sessions/*
+/backend/herfaa_practice/storage/framework/views/*
+/backend/herfaa_practice/public/storage
+
+# Frontend (React/Vite)
+/front/my-app/node_modules
+/front/my-app/dist
+
+# OS / editor
+.DS_Store
+Thumbs.db
