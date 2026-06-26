@@ -30,7 +30,7 @@ class AuthTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'ali@example.com', 'role' => 'customer']);
     }
 
-    public function test_provider_registration_creates_pending_profile(): void
+    public function test_provider_registration_creates_approved_profile(): void
     {
         $category = Category::factory()->create();
 
@@ -51,7 +51,7 @@ class AuthTest extends TestCase
         $this->assertDatabaseHas('provider_profiles', [
             'user_id' => $user->id,
             'category_id' => $category->id,
-            'status' => 'pending',
+            'status' => 'approved',
         ]);
     }
 

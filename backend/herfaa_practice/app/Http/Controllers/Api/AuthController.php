@@ -40,7 +40,7 @@ class AuthController extends Controller
                     'category_id' => $data['category_id'],
                     'city' => $data['city'] ?? null,
                     'headline' => $data['headline'] ?? null,
-                    'status' => 'pending',
+                    'status' => 'approved',
                 ]);
             }
 

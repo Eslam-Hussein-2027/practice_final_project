@@ -52,11 +52,6 @@ class UserFactory extends Factory
         return $this->state(fn () => ['role' => 'provider']);
     }
 
-    public function admin(): static
-    {
-        return $this->state(fn () => ['role' => 'admin']);
-    }
-
     public function suspended(): static
     {
         return $this->state(fn () => ['status' => 'suspended']);

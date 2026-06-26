@@ -8,7 +8,6 @@ import Alert from '../../components/ui/Alert'
 const DEMO = [
   { label: 'عميل', login: 'ali@herfaa.ly' },
   { label: 'حِرفي', login: 'provider1@herfaa.ly' },
-  { label: 'مشرف', login: 'admin@herfaa.ly' },
 ]
 
 export default function Login() {
@@ -23,8 +22,8 @@ export default function Login() {
     setBusy(true)
     setError('')
     try {
-      const user = await login(form)
-      navigate(user.role === 'admin' ? '/admin/providers' : '/')
+      await login(form)
+      navigate('/')
     } catch (err) {
       setError(err.response?.data?.message || 'تعذّر تسجيل الدخول. تحقّق من بياناتك')
     } finally {

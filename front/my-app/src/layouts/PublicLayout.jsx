@@ -20,7 +20,6 @@ export default function PublicLayout() {
             <Link to="/search">ابحث</Link>
             {user?.role === 'customer' && <><Link to="/bookings">طلباتي</Link><Link to="/wishlist">المفضّلة</Link></>}
             {user?.role === 'provider' && <Link to="/provider/bookings">الطلبات الواردة</Link>}
-            {user?.role === 'admin' && <Link to="/admin/providers">لوحة الإدارة</Link>}
             {user ? (
               <Button variant="ghost" onClick={onLogout}>خروج</Button>
             ) : (

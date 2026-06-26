@@ -10,7 +10,6 @@ import Register from './pages/auth/Register'
 import MyBookings from './pages/customer/MyBookings'
 import Wishlist from './pages/customer/Wishlist'
 import IncomingBookings from './pages/provider/IncomingBookings'
-import ProvidersApproval from './pages/admin/ProvidersApproval'
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +23,6 @@ export const router = createBrowserRouter([
       { path: '/bookings', element: <ProtectedRoute roles={['customer']}><MyBookings /></ProtectedRoute> },
       { path: '/wishlist', element: <ProtectedRoute roles={['customer']}><Wishlist /></ProtectedRoute> },
       { path: '/provider/bookings', element: <ProtectedRoute roles={['provider']}><IncomingBookings /></ProtectedRoute> },
-      { path: '/admin/providers', element: <ProtectedRoute roles={['admin']}><ProvidersApproval /></ProtectedRoute> },
     ],
   },
 ])
