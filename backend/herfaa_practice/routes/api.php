@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\AdminProviderController;
+use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProviderController;
@@ -21,5 +23,14 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
+    });
+
+    Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
+        Route::get('providers', [AdminProviderController::class, 'index']);
+        Route::patch('providers/{provider}/approve', [AdminProviderController::class, 'approve']);
+        Route::patch('providers/{provider}/reject', [AdminProviderController::class, 'reject']);
+        Route::get('users', [AdminUserController::class, 'index']);
+        Route::patch('users/{user}/suspend', [AdminUserController::class, 'suspend']);
+        Route::patch('users/{user}/activate', [AdminUserController::class, 'activate']);
     });
 });
